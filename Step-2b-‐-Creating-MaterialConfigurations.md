@@ -11,6 +11,8 @@ First, decide which category each of your planned materials would be in.
 
 Then, start with `() -> `. It is a supplier, after all! Then, create a `new FlavorOfMaterialConfiguration.Builder()`. Now call the following methods on it (similar to Item.Properties):
 
+**Note:** in 1.21.11+, use `FlavorOfMaterialConfigurationBuilder` (ex. `new DiamondTypeBuilder()).
+
 ### `modId(String modId)` (REQUIRED)
 Sets the mod ID for this material. Put your mod ID in there!
 
@@ -62,6 +64,15 @@ Sets the mining tier and mineability tier. This is for when you want the ore to 
 
 ### `trimMaterialDescriptionColor(String colorHex)` (REQUIRED)
 When you put a trim on armor, there is a little description with the material. That text has a color. Put the hex code in this method to set that.
+
+### `animalArmorBefore(String animalArmorBefore)` (optional, 1.21.11+ only)
+Sets the animal armor preceeding this material's animal armor in the inventory (ex. "leather).
+
+### `usingHorseArmor()` (optional, 1.21.11+ only)
+Allows for this material to have horse armor.
+
+### `usingNautilusArmor()` (optional, 1.21.11+ only)
+Allows for this material to have nautilus armor.
 
 ### `setBefore(String toolsBefore, String armorBefore, ResourceLocation itemBefore, ResourceLocation blockBefore, String rawBefore, String oreBefore)` (REQUIRED)
 This is responsible for managing where things in the inventory go.
