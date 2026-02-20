@@ -4,4 +4,4 @@ This mod is a library that simplifies the process of adding materials to Minecra
 
 Supported versions:
 * 1.21.10
-* 1.21.11 (in development)
+* 1.21.11
