@@ -19,7 +19,7 @@ Blocks and items are done!
 
 Now for data. Create a file called `ModDataGenerators.java` (see `src/main/java/net/theelementguy/tegmoremetals/datagen/MoreMetalsDataGenerators.java`. Paste this in:
 <pre>@EventBusSubscriber(modid = MoreMetalsMod.MOD_ID)
-public class MoreMetalsDataGenerators {
+public class ModDataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
