@@ -99,14 +99,18 @@ Those four methods all want `OreGenConfig`s. That's why you can call `OreGenConf
 * `biomes` - a tag for the biomes that the ore will generate in
 * `biome` - a `ResourceKey` for the biome that the ore will generate in
 
-### `spearMaterial(float swingDuration, float damageMultiplier, float delay, float dismountMaxDuration, float dismountMinSpeed, float knockbackMaxDuration, float knockbackMinSpeed, float damageMaxDuration, float damageMinSpeed)`
+### `spearMaterial(float swingDuration, float damageMultiplier, float delay, float dismountMaxDuration, float dismountMinSpeed, float knockbackMaxDuration, float knockbackMinSpeed, float damageMaxDuration, float damageMinSpeed)` (REQUIRED)
 I...don't know what most of these do. Check the vanilla code for the typical value for each vanilla material, and then extrapolate from there. Sorry.
 
-### `addLoot(LootItemSlot slot, LootModifierType type, String table, float chance)`
+### `addLoot(LootItemSlot slot, LootModifierType type, String table, float chance)` (optional)
 * `slot` - `LootItemSlot` is an enum with the different items that can be added. Should be self-explanatory
 * `type` - either `LootModifierType.ADD` to add the item as a chance roll for **single** item loot tables, or `LootModifierType.EXTRA` to add the item as an additional drop for a chest or something
 * `table` - the ID of the loot table: check the Minecraft data folder
 * `chance` - chance of the item ocurring/being added
+
+### `addModelException(String name, TexturedModel.Provider overrideTemplate)` (optional)
+* `name` - the ID of the block that is being overwritten (e.g. `"starshard_block"`)
+* `overrideTemplate` - the model that will be used for this block (all static fields in `TexturedModel`)
 
 ### `build()` (REQUIRED)
 This is the last one you call, which returns the completed `MaterialConfiguration`.
