@@ -17,6 +17,9 @@ ModRegisters.register(modEventBus);</pre>
 
 Blocks and items are done!
 
+Paste this into the `addCreative` method:
+<pre>TEGMatLibCreativeModeTabFiller.build(MATERIAL_PROVIDER, event);</pre>
+
 Now for data. Create a file called `ModDataGenerators.java` (see `src/main/java/net/theelementguy/tegmoremetals/datagen/MoreMetalsDataGenerators.java`. Paste this in:
 <pre>//paste in main mod class
 @EventBusSubscriber(modid = ModClass.MOD_ID)
