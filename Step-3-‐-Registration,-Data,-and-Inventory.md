@@ -10,6 +10,7 @@ itemProvider.registerItems(ModRegisters.ITEMS);
 TEGMatLibBlockProvider blockProvider = new TEGMatLibBlockProvider(MATERIAL_PROVIDER);
 blockProvider.registerBlocks(ModRegisters.BLOCKS, () -> ModRegisters.ITEMS);
 
+
 ModRegisters.register(modEventBus);</pre>
 
 Blocks and items are done!
