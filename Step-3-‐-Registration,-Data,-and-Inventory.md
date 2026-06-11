@@ -18,13 +18,16 @@ ModRegisters.register(modEventBus);</pre>
 Blocks and items are done!
 
 Now for data. Create a file called `ModDataGenerators.java` (see `src/main/java/net/theelementguy/tegmoremetals/datagen/MoreMetalsDataGenerators.java`. Paste this in:
-<pre>@EventBusSubscriber(modid = MoreMetalsMod.MOD_ID)
+<pre>//paste in main mod class
+@EventBusSubscriber(modid = ModClass.MOD_ID)
 public class ModDataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
 
         DataGenerator generator = event.getGenerator();
+        PackOutput output = generator.getPackOutput();
+        CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
 
         generator.addProvider(true, new TEGMatLibModelProvider(event, MATERIAL_PROVIDER));
 
@@ -33,26 +36,26 @@ public class ModDataGenerators {
         generator.addProvider(true, new TEGMatLibLanguageProvider(event, MATERIAL_PROVIDER));
 
         generator.addProvider(true, TEGMatLibBlockLootTableProvider.create(event, MATERIAL_PROVIDER));
-        generator.addProvider(true, new TEGMatLibRecipeProvider.Runner(event, "[Mod Name]", MATERIAL_PROVIDER));
+        generator.addProvider(true, new TEGMatLibRecipeProvider.Runner(event, "[Mod Name Here]", MATERIAL_PROVIDER));
 
         BlockTagsProvider blockTagsProvider = new TEGMatLibBlockTagProvider(event, MATERIAL_PROVIDER);
         generator.addProvider(true, blockTagsProvider);
         generator.addProvider(true, new TEGMatLibItemTagProvider(event, MATERIAL_PROVIDER));
+        generator.addProvider(true, new MoreMetalsBiomeTagsProvider(output, provider));
 
-		TEGMatLibConfiguredFeatureProvider configuredFeatures = new TEGMatLibConfiguredFeatureProvider(MATERIAL_PROVIDER);
-		TEGMatLibPlacedFeatureProvider placedFeatures = new TEGMatLibPlacedFeatureProvider(MATERIAL_PROVIDER);
-		TEGMatLibBiomeModifierProvider biomeModifiers = new TEGMatLibBiomeModifierProvider(MATERIAL_PROVIDER);
-		TEGMatLibTrimMaterialProvider trims = new TEGMatLibTrimMaterialProvider(MATERIAL_PROVIDER);
+	TEGMatLibConfiguredFeatureProvider configuredFeatures = new TEGMatLibConfiguredFeatureProvider(MATERIAL_PROVIDER);
+	TEGMatLibPlacedFeatureProvider placedFeatures = new TEGMatLibPlacedFeatureProvider(MATERIAL_PROVIDER);
+	TEGMatLibBiomeModifierProvider biomeModifiers = new TEGMatLibBiomeModifierProvider(MATERIAL_PROVIDER);
+	TEGMatLibTrimMaterialProvider trims = new TEGMatLibTrimMaterialProvider(MATERIAL_PROVIDER);
 
-        generator.addProvider(true, new TEGMatLibDatapackProvider(event, MoreMetalsMod.MOD_ID, configuredFeatures, placedFeatures, biomeModifiers, trims));
-    }
-
-    @SubscribeEvent
-    public static void gatherData(GatherDataEvent.Server event) {
+        generator.addProvider(true, new TEGMatLibDatapackProvider(event, ModClass.MOD_ID, configuredFeatures, placedFeatures, biomeModifiers, trims));
+		generator.addProvider(true, new TEGMatLibGlobalLootModifierProvider(event, MATERIAL_PROVIDER));
     }
 
 }</pre>
 
 Datagen is done!
+
+You may need to have your IDE auto-import. See TEG's MMO if you need assistance.
 
 Unfortunately, there is still a _little_ bit more you have to do. First, you need textures. Second, you need a texture atlas. Onto the next step!
