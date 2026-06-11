@@ -11,7 +11,7 @@ TEGMatLibBlockProvider blockProvider = new TEGMatLibBlockProvider(MATERIAL_PROVI
 blockProvider.registerBlocks(ModRegisters.BLOCKS, () -> ModRegisters.ITEMS);
 
 TEGMatLibLootModifiers lootModifiers = new TEGMatLibLootModifiers(MATERIAL_PROVIDER);
-lootModifiers.registerModifiers(MoreMetalsRegisters.LOOT_MODIFIERS);
+lootModifiers.registerModifiers(ModRegisters.LOOT_MODIFIERS);
 
 ModRegisters.register(modEventBus);</pre>
 
