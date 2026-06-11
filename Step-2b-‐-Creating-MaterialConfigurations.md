@@ -66,7 +66,7 @@ Sets the mining tier and mineability tier. This is for when you want the ore to 
 When you put a trim on armor, there is a little description with the material. That text has a color. Put the hex code in this method to set that.
 
 ### `animalArmorBefore(String animalArmorBefore)` (optional, 1.21.11+ only)
-Sets the animal armor preceeding this material's animal armor in the inventory (ex. "leather).
+Sets the animal armor preceeding this material's animal armor in the inventory (ex. "leather").
 
 ### `usingHorseArmor()` (optional, 1.21.11+ only)
 Allows for this material to have horse armor.
