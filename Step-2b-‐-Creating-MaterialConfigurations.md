@@ -102,5 +102,11 @@ Those four methods all want `OreGenConfig`s. That's why you can call `OreGenConf
 ### `spearMaterial(float swingDuration, float damageMultiplier, float delay, float dismountMaxDuration, float dismountMinSpeed, float knockbackMaxDuration, float knockbackMinSpeed, float damageMaxDuration, float damageMinSpeed)`
 I...don't know what most of these do. Check the vanilla code for the typical value for each vanilla material, and then extrapolate from there. Sorry.
 
+### `addLoot(LootItemSlot slot, LootModifierType type, String table, float chance)`
+* `slot` - `LootItemSlot` is an enum with the different items that can be added. Should be self-explanatory
+* `type` - either `LootModifierType.ADD` to add the item as a chance roll for **single** item loot tables, or `LootModifierType.EXTRA` to add the item as an additional drop for a chest or something
+* `table` - the ID of the loot table: check the Minecraft data folder
+* `chance` - chance of the item ocurring/being added
+
 ### `build()` (REQUIRED)
 This is the last one you call, which returns the completed `MaterialConfiguration`.
