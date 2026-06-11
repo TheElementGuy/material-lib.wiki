@@ -1,7 +1,7 @@
 You made it past the tough part! From now on, the data you inputted in Step 2b will automate the process. Your `ModMaterials.java` should look like the one in TEG's MMO now. If it doesn't, go back...
 
 In the main mod file (see `src/main/java/net/theelementguy/tegmoremetals/MoreMetalsMod.java`), add this at the top of the class (right underneath `LOGGER`):
-`public static final MoreMetalsMaterials MATERIAL_PROVIDER = new MoreMetalsMaterials();`
+`public static final ModMaterials MATERIAL_PROVIDER = new ModMaterials();`
 
 In the constructor, copy this in:
 <pre>TEGMatLibItemProvider itemProvider = new TEGMatLibItemProvider(MATERIAL_PROVIDER);
