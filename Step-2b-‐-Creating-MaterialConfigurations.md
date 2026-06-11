@@ -99,5 +99,8 @@ Those four methods all want `OreGenConfig`s. That's why you can call `OreGenConf
 * `biomes` - a tag for the biomes that the ore will generate in
 * `biome` - a `ResourceKey` for the biome that the ore will generate in
 
+### `spearMaterial(float swingDuration, float damageMultiplier, float delay, float dismountMaxDuration, float dismountMinSpeed, float knockbackMaxDuration, float knockbackMinSpeed, float damageMaxDuration, float damageMinSpeed)`
+I...don't know what most of these do. Check the vanilla code for the typical value for each vanilla material, and then extrapolate from there. Sorry.
+
 ### `build()` (REQUIRED)
 This is the last one you call, which returns the completed `MaterialConfiguration`.
