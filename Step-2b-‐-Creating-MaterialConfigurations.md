@@ -78,8 +78,8 @@ Allows for this material to have nautilus armor.
 This is responsible for managing where things in the inventory go.
 * `toolsBefore` - the raw name of the tools that YOUR material will go after. For example, "stone"
 * `armorBefore` - the raw name of the armor that YOUR material will go after. For example, "chainmail"
-* `itemBefore` - the ResourceLocation of the item that YOUR material will go after. For example, `ResourceLocation.fromNamespaceAndPath("minecraft", "gold_ingot". Note that there is an overload where you can pass in the item itself
-* `blockBefore` - the ResourceLocation of the block that YOUR material will go after. For example, `ResourceLocation.fromNamespaceAndPath("minecraft", "iron_block". Note that there is an overload where you can pass in the block itself
+* `itemBefore` - the ResourceLocation of the item that YOUR material will go after. For example, `ResourceLocation.fromNamespaceAndPath("minecraft", "gold_ingot")`. Note that there is an overload where you can pass in the item itself
+* `blockBefore` - the ResourceLocation of the block that YOUR material will go after. For example, `ResourceLocation.fromNamespaceAndPath("minecraft", "iron_block")`. Note that there is an overload where you can pass in the block itself
 * `rawBefore` - the raw (get it!) name of the raw material YOUR material will go after. For example, "gold". _Note that diamond-type materials don't have this parameter, because they don't have a raw material_
 * `oreBefore` - the raw name of the ore YOUR material will go after. For example, "lapis". _Note that for end-type materials, you need to put the full name of the ore, such as "ancient_debris"_
 
