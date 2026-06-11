@@ -10,7 +10,6 @@ itemProvider.registerItems(ModRegisters.ITEMS);
 TEGMatLibBlockProvider blockProvider = new TEGMatLibBlockProvider(MATERIAL_PROVIDER);
 blockProvider.registerBlocks(ModRegisters.BLOCKS, () -> ModRegisters.ITEMS);
 
-
 TEGMatLibLootModifiers lootModifiers = new TEGMatLibLootModifiers(MATERIAL_PROVIDER);
 lootModifiers.registerModifiers(MoreMetalsRegisters.LOOT_MODIFIERS);
 
